@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TicketCrew</title>
+  <style>
+    :root { font-family: ui-sans-serif, system-ui; background: #0f1115; color: #e8eaed; }
+    body { max-width: 860px; margin: 40px auto; padding: 0 16px; }
+    a { color: #8ab4ff; }
+    li { margin: 8px 0; }
+    .muted { color: #9aa0a6; }
+    .card { background: #1a1d24; padding: 16px; border-radius: 10px; margin: 24px 0; }
+    label { display: block; margin: 10px 0; }
+    input { background: #0f1115; color: #e8eaed; border: 1px solid #3c4043; padding: 8px; border-radius: 6px; }
+    button { padding: 8px 14px; }
+  </style>
+</head>
+<body>
+  <h1>TicketCrew</h1>
+    <p class="muted">Multi-agent ticket runs. Approve the plan before anyone writes code.</p>
+  <form method="post" action="/ui/runs/start" class="card">
+    <h2>New run</h2>
+    <label>Ticket markdown
+      <input name="ticket_path" value="examples/tickets/discount.md" size="50" />
+    </label>
+    <label>Repo
+      <input name="repo" value="examples/buggy-api" size="50" />
+    </label>
+    <p><button type="submit">Explore + plan (then you approve)</button></p>
+    <p class="muted">This calls the local LLM, then stops at the plan gate.</p>
+  </form>
+  <h2>Runs</h2>
+  <ul>
+    {% for run in runs %}
+      <li>
+        <a href="/ui/runs/{{ run.id }}">{{ run.id }}</a>
+        — {{ run.status.value }} — {{ run.ticket.title }}
+      </li>
+    {% else %}
+      <li class="muted">No runs yet. <code>ticketcrew run --ticket ... --repo ...</code></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[project]
+name = "ticketcrew"
+version = "0.1.0"
+description = "Multi-agent ticket-to-PR orchestrator with a human plan gate."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TicketCrew" }]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.28.0",
+    "typer>=0.15.0",
+    "jinja2>=3.1.4",
+    "python-multipart>=0.0.18",
+    "rich>=13.9.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0", "ruff>=0.8.0"]
+
+[project.scripts]
+ticketcrew = "ticketcrew.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ticketcrew"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/ticketcrew/templates" = "ticketcrew/templates"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

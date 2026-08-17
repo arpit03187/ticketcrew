@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Run {{ run.id }}</title>
+  <style>
+    :root { font-family: ui-sans-serif, system-ui; background: #0f1115; color: #e8eaed; }
+    body { max-width: 920px; margin: 40px auto; padding: 0 16px; }
+    a { color: #8ab4ff; }
+    pre, textarea { background: #1a1d24; padding: 12px; overflow: auto; border-radius: 8px; }
+    .status { font-weight: 700; }
+    button { margin-right: 8px; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <p><a href="/">← runs</a></p>
+  <h1>{{ run.ticket.title }}</h1>
+  <p class="status">{{ run.status.value }}{% if run.error %} — {{ run.error }}{% endif %}</p>
+  <p>{{ run.ticket.description }}</p>
+
+  {% if plan_md %}
+    <h2>Plan</h2>
+    <pre>{{ plan_md }}</pre>
+  {% endif %}
+
+  {% if run.status.value == "waiting_plan" %}
+    <form method="post" action="/ui/runs/{{ run.id }}/decide">
+      <p>
+        <button name="action" value="approve">Approve</button>
+        <button name="action" value="reject">Reject</button>
+      </p>
+      <textarea name="notes" rows="3" cols="60" placeholder="optional notes"></textarea>
+    </form>
+  {% endif %}
+
+  {% if run.release %}
+    <h2>Release</h2>
+    <p>branch <code>{{ run.release.branch }}</code> commit <code>{{ run.release.commit }}</code></p>
+  {% endif %}
+
+  <h2>Events</h2>
+  <ul>
+    {% for event in events %}
+      <li><code>{{ event.ts }}</code> {{ event.kind }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
